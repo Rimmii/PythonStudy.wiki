@@ -90,3 +90,65 @@ for each_line in data:
 data.close()
 
 ```
+
+예외를 처리하기 위해, try, except문을 사용했다.
+
+```python
+for each_line in data:
+    try:
+        (role, line_spoken) = each_line.split(':', 1)
+        print(role, end='')
+        print(' said:', end='')
+        print(line_spoken, end='')
+    except:
+        pass
+
+
+data.close()
+
+```
+
+한편, open할 데이터 파일이 삭제된 경우를 처리하기 위해, 두 가지 방법을 살펴보았다.
+
+```python
+try:
+    
+except:
+    print('The data file is missing!')
+
+#try문을 이용해 IOError를 처리한다.
+```
+
+```python
+if os.path.exists('sketch.txt'):
+    
+else:
+    print('The data file is missing!')
+
+#if문을 사용해 IOError를 사전에 확인한다.
+```
+
+ValueError와 IOError만을 처리하도록 하여 예외 처리 코드를 범용에서 특정형으로 바꾸었다.
+
+```python
+try:
+    data = open('sketch.txt')
+
+    for each_line in data:
+        try:
+            (role, line_spoken) = each_line.split(':', 1)
+            print(role, end='')
+            print(' said:', end='')
+            print(line_spoken, end='')
+        except ValueError:
+            pass
+
+    data.close()
+
+except IOError:
+    print('The data file is missing!')
+
+#ValueError : 데이터가 예상했던 형식에 맞지 않음
+#IOError : 데이터에 제대로 접근할 수 없음
+```
+
