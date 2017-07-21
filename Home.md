@@ -5,3 +5,5 @@
 2017.7.19 : Chapter 3 진행중
 
 2017.7.20 : Chapter 3 완료, Chapter 4 쓰기모드, 예외처리 완료
+
+2017.7.21 : Chapter 4 locals, with 완료
