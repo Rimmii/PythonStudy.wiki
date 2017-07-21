@@ -78,3 +78,110 @@ finally:
     man_file.close()
     other_file.close()
 ```
+
+
+
+한편, 아래 코드는 어떤 에러가 출력되었는지를 확인시켜 준다.
+
+```python
+try:
+    data = open('missing.txt')
+    print(data.readline(), end='')
+
+except IOError as err:
+    print('File error: ' + str(err))
+
+finally:
+    if 'data' in locals():
+        data.close()
+
+
+#File error: [Errno 2] No such file or directory: 'missing.txt' 출력
+```
+
+또한, finally 대신, with을 사용하여 조금 간단하게 만드는 법을 살펴보았다.
+
+
+```python
+#finally 사용
+
+try:
+    data = open('its.txt', "w")
+    print("It's ...", file=data)
+except IOError as err:
+    print('File error: ' + str(err))
+
+finally:
+    if 'data' in locals():
+        data.close()
+```
+
+```python
+#with 사용
+
+try:
+    with open('its.txt', "w") as data:
+        print("It's ...", file=data)
+
+except IOError as err:
+    print('File error: ' + str(err))
+
+```
+
+위의 두 코드를 고려해, 작성한 코드를 수정했다.
+
+```python
+try:
+    with open('man_data.txt', "w") as man_file:
+        print(man, file = man_file)
+    with open('other_data.txt', "w") as other_file:
+        print(other, file = other_file)
+
+except IOError as err:
+    print('File error: ' + str(err))
+
+```
+
+
+최종적으로 완성된 코드는 아래와 같다.
+```python
+import os
+
+os.chdir('../chapter3')
+a = os.getcwd()
+print(a)
+
+man = []
+other = []
+
+try:
+    data = open('sketch.txt')
+
+    for each_line in data:
+        try:
+            (role, line_spoken) = each_line.split(':', 1)
+            line_spoken = line_spoken.strip()
+            if role == 'Man':
+                man.append(line_spoken)
+            elif role == 'Other Man':
+                other.append(line_spoken)
+
+        except ValueError:
+            pass
+
+    data.close()
+
+except IOError:
+    print('The data file is missing!')
+
+    
+try:
+    with open('man_data.txt', "w") as man_file:
+        print(man, file = man_file)
+    with open('other_data.txt', "w") as other_file:
+        print(other, file = other_file)
+
+except IOError as err:
+    print('File error: ' + str(err))
+
+```
