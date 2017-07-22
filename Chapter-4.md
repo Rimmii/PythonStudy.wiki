@@ -143,7 +143,7 @@ except IOError as err:
 ```
 
 
-최종적으로 완성된 코드는 아래와 같다.
+최종적으로 완성된 코드는 아래와 같다. (*)
 ```python
 import os
 
@@ -184,4 +184,78 @@ try:
 except IOError as err:
     print('File error: ' + str(err))
 
+```
+
+
+* Chapter 2에서 다뤘던, print_lol 함수를 조금 수정했다.
+
+4번째 인자를 추가해, 데이터를 쓸 곳을 지정했다.
+
+(sys.stdout는 파이썬의 표준 출력 장치(화면)이며, 표준 라이브러리의 sys 모듈에 정의되어 있다.)
+
+```python
+def print_lol(the_list, indent = False, level = 0):
+    for each_item in the_list:
+        if isinstance(each_item, list):
+            print_lol(each_item, indent, level+1)
+        else:
+            if indent:
+                for tab_stop in range(level):
+                    print("\t", end='')
+            print(each_item)
+```
+
+```python
+import sys
+
+def print_lol(the_list, indent = False, level = 0, fh = sys.stdout):
+    for each_item in the_list:
+        if isinstance(each_item, list):
+            print_lol(each_item, indent, level+1, fh)
+        else:
+            if indent:
+                for tab_stop in range(level):
+                    print("\t", end = '', file = fh)
+            print(each_item, file = fh)
+```
+
+# pickling
+
+파이썬은 pickle이라고 하는 표준 라이브러리를 제공한다. 리스트 뿐만 아니라 모든 파이썬 데이터 객체를 저장하고 읽을 수 있다.
+
+데이터를 pickling하면 데이터는 영구적으로 존재하게 되며, 다른 프로그램이 읽을 수 있다.
+
+(피클링 : 영구 저장소에 데이터 객체를 저장하는 처리
+
+언피클링 : 영구 저장소에 저장된 데이터 객체를 읽어오는 처리)
+
+```python
+import pickle
+
+with open('mydata.pickle', 'wb') as mysavedata:
+    pickle.dump([1, 2, 'three'], mysavedata)
+
+#pickle.dump() 함수는 데이터를 파일에 저장한다.
+
+with open('mydata.pickle', 'rb') as myrestoredata:
+    a_list = pickle.load(myrestoredata)
+
+#pickle.load() 함수는 파일에서 데이터를 읽어온다.
+
+print(a_list)
+```
+
+위에 표시해둔 (*) 코드에서, 마지막을 아래와 같이 수정해 pickling했다.
+
+실행 결과, man_data.txt, other_data.txt 파일이 각각 피클링되어 생성되어 있는 것을 확인할 수 있다.
+
+```python
+try:
+    with open('man_data.txt', "w") as man_file:
+        print(man, file = man_file)
+    with open('other_data.txt', "w") as other_file:
+        print(other, file = other_file)
+
+except IOError as err:
+    print('File error: ' + str(err))
 ```
