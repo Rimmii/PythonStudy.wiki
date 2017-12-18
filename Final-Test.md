@@ -260,3 +260,23 @@ X : -7.884
 Y : 16.748
 Z : 13.071
 ```
+
+* sub % subn
+
+```Python
+import re
+
+s = "aaabab"
+result = re.sub("a+", "cd", s)      # s에서 a가 하나이상 반복되는 것을 찾아서 cd로 바꾸겠다.
+result_n = re.subn("a+", "cd", s)   # s에서 a가 하나이상 반복되는 것을 찾아서 cd로 바꾸고 바꾼 횟수도 말하겠다.
+
+print(result)
+print(result_n)
+
+```
+
+```
+결과값
+cdbcdb
+('cdbcdb', 2)    # 튜플
+```
