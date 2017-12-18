@@ -268,7 +268,7 @@ import re
 
 s = "aaabab"
 result = re.sub("a+", "cd", s)      # s에서 a가 반복되는 것을 찾아서 cd로 바꾸겠다.
-result_n = re.subn("a+", "cd", s)   # s에서 a가 반복되는 것을 찾아서 cd로 바꾸고 그 횟수도 말하겠다.
+result_n = re.subn("a+", "cd", s)   # s에서 a가 반복되는 것을 찾아서 cd로 바꾸겠다 + 횟수
 
 print(result)
 print(result_n)
