@@ -175,4 +175,30 @@ match는 가장 처음부터 그 문자열이 걸리는 지 찾는다.
 search를 하면 python이 있으니까 python이 반환되고,  
 match를 하면 가장 처음이 python의 p가 아니라 3이기 때문에 못 찾는다. 바보다
 
- 
+
+* group을 보자.
+
+```Python
+import re
+
+s = "cat and batitoritoperitoperopt"
+p = "([a-z]{3}) and ([a-z]{3})"             # group을 묶어주었다.
+
+m = re.search(p, s)
+
+print("The pattern matched :", m.group())   # 매치된 패턴을 반환한다.
+print("Positions :", m.span())              # 어디서 매치되었는지 위치를 보여준다.
+print("Group1 :", m.group(1))               # 첫번째 group이 무엇인지 알려준다.
+print("Group2 :", m.group(2))               # 두번째 group이 무엇인지 알려준다.
+print("Groups :", m.groups())               # 전체 group을 튜플로 반환한다.
+
+```
+
+```
+결과값
+The pattern matched : cat and bat
+Positions : (0, 11)
+Group1 : cat
+Group2 : bat
+Groups : ('cat', 'bat')
+```
