@@ -145,3 +145,34 @@ Number of fragments :  9
 L = re.split("A[CG]T", s) 에 주목하자.  
 re 모듈을 불러와서 우리는 []에 특별한 의미를 줄 수 있게 되었다.  
 s를 ACT 혹은 AGT로 잘라서, L에다 저장하겠다는 의미이다. 리스트로 저장된다.
+
+
+# re 모듈
+
+```Python
+import re
+
+s = "cat and bat"
+p = "[abc]at"         # aat, bat, cat
+m = re.search(p, s)   # 가장 첫 번째 매치되는 것을 찾는다.
+
+string = m.group()    # 가장 처음 매치되는 것을 찾아 문자열로 반환한다.
+L = re.findall(p, s)  # 전체에서 매치되는 것을 찾아 리스트로 반환한다.
+
+print(string)
+print(L)
+```
+
+```
+결과값
+cat
+['cat', 'bat']
+```
+
+search는 맨 처음 걸리는 하나만 찾아서 문자열로 반환하고  
+match는 가장 처음부터 그 문자열이 걸리는 지 찾는다.  
+만약, "3 python" 이라는 것에서 'python' 문자가 있는지를 찾는다면,  
+search를 하면 python이 있으니까 python이 반환되고,  
+match를 하면 가장 처음이 python의 p가 아니라 3이기 때문에 못 찾는다. 바보다
+
+ 
