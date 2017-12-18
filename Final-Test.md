@@ -280,3 +280,31 @@ print(result_n)
 cdbcdb
 ('cdbcdb', 2)    # 튜플
 ```
+
+* 저장하기 싫을 때 '?'
+
+```Python
+import re
+
+m = re.search(r"(ab)+(\w+)", "ababcd")
+# ab를 찾긴 하는데, 그게 저장됨.
+print(m.group())
+print(m.groups())
+
+m = re.search(r"(?:ab)+(\w+)", "ababcd")
+# ab를 찾긴 하지만 저장되지 않고 넘어감.
+print(m.group())
+print(m.groups())
+# group1이 cd가 되어버림 (?) 뭔말
+
+```
+
+```
+결과값
+ababcd
+('ab', 'cd')
+
+ababcd
+('cd',)
+```
+이건 사실 나도 모르겠다. 그렇다고 한다.
