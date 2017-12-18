@@ -202,3 +202,61 @@ Group1 : cat
 Group2 : bat
 Groups : ('cat', 'bat')
 ```
+
+* OR 
+
+문자 |를 쓰면 or을 표현할 수 있다.
+
+```Python
+import re
+
+s = "English in England"
+p = "Engl(ish|and)"       # ish 또는 and
+m = re.search(p, s)
+L = re.findall(p, s)
+
+print(m.group())          # 매치된 패턴을 반환한다.
+print(m.group(1))         # 첫번째 group을 무엇인지 알려준다.
+print(L)                  # 매치된 전체를 리스트로 반환한다.
+
+```
+
+```
+결과값
+English
+ish
+['ish', 'and']            # Engl 이 생략되어있다. 짜증난다.
+```
+
+* 복잡한 좌표 찾기
+지금까지 배운 것을 토대로 한번 찾아보자. 
+
+```Python
+import re
+
+line = "ATOM   2   C  CA  . GLY A 1 1  ? -7.884  16.748 13.071  1.00 51.38 ? 1  GLY A CA  1"
+
+if re.search("^ATOM", line):             # 맨 처음이 ATOM으로 시작하는 것을 찾겠단 의미
+    print("atom line found")             # 찾았으니까, 찾았다고 알려줌
+    if re.search("\s+CA\s", line):       # (공백~)CA(공백) 을 찾자는 의미
+        print("CA also found")           # 또 찾았다.
+        m = re.search(r"\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)", line)
+        # 공백이 몇개가 있고, 마이너스가 있거나 없을수도 있고(-?), 숫자 몇개가 있고(\d+), 소숫점이 있고(\.),
+        # 또 숫자가 몇개가 반복되고(\d+) 그런걸 세 개를 찾자는 의미. 복잡하다.
+
+        print(m.groups())                # 전체 group을 튜플로 반환한다.
+        print("X :", m.group(1))         # 첫 번째 group
+        print("Y :", m.group(2))         # 두 번째 group
+        print("Z :", m.group(3))         # 세 번째 group
+
+```
+
+```
+결과값
+atom line found
+CA also found
+('-7.884', '16.748', '13.071')
+X : -7.884
+Y : 16.748
+Z : 13.071
+```
