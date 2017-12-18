@@ -109,5 +109,3 @@ fragments =  ['GCATTCTGAGGCATTCTCTAACAGGTTCTCGACCCTCCGCCATGGCCCCGTGGATGCATCTCCTC
 Number of fragments :  6
 
 ```
-
-화면상 sequence 다음에 한 줄 띄어진 것 같지만, 아니다. 뭉텅이로 입력된다고 저렇게 된 거다.
