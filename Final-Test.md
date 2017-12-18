@@ -47,11 +47,15 @@ class Vector:
 
 A = Vector(1, 2, 0)
 B = Vector(3, -1, 2)
-A.show()
+A.show() # 결과값 : 1 i +  2 j +  0 k
 
-n = A * B  #mul 돌아감
-p = 3 * A  #rmul 돌아감
-print(n)
-p.show()
+n = A * B  # mul 돌아감
+p = 3 * A  # rmul 돌아감
+print(n)   # 결과값 : 1
+p.show()   # 결과값 : 3 i +  6 j +  0 k
 
 ```
+
+벡터와 벡터를 곱할 경우, mul 함수가 돌아가서 두개의 내적 값이 나옴. 
+숫자와 벡터를 곱한다 하면, rmul 이 돌아감. 순서가 바뀌었기 때문에 rmul이 돌아가서 정수배 벡터가 출력됨.
+만약 A * 3하면, 순서가 바뀌지는 않아서 mul이 돌아가는데, 3은 vector가 아니기 때문에 오류남. 숫자는 x, y, z 를 지원할 수 없다고.
