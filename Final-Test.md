@@ -80,4 +80,24 @@ CCCTTGAATGAG
 ```
 
 이것을 read모드로 읽어와서, 첫 줄의 쓸모없는 줄을 제거하기 위해 for문을 돌렸다.  
-그런 다음, split을 이용해서 
+그런 다음, split을 이용해서 fragment를 만들어주었다.
+
+```Python
+f = open("sequence.txt", "r") # 읽기 모드로 불러왔다. 생략가능하다.
+s = ''                        # 여기다 fragment를 저장한다.
+
+for line in f:
+    if line[0] == ">" :
+        continue              # 첫 줄의 쓸모없는 것을 지워준다. 넘어가란 뜻이다.
+    s += line.rstrip()        # 라인 하나하나를 받아와서 저장한다. 공백 없애면서 쭈우욱 저장됨.
+
+f.close()                     # 파일은 꼭 닫는다. 충돌하면 답없음.
+
+L = s.split("ACT")            # ACT를 자르는 제한효소. ACT 보이면 잘라버린다. (ACT는 삭제시킴)
+
+print("sequence = ", s)
+print("fragments = ", L)
+print("Number of fragments : ", len(L))
+
+```
+
